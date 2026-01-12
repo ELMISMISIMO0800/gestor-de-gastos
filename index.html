@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gestor de Gastos</title>
+  <link rel="stylesheet" href="gestor.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+  <header>
+    <h1>Gestor de Gastos</h1>
+    <div class="header-controls">
+      <select id="currency-select" class="currency-select">
+        <option value="EUR">EUR (€)</option>
+        <option value="USD">USD ($)</option>
+        <option value="GBP">GBP (£)</option>
+        <option value="MXN">MXN ($)</option>
+        <option value="ARS">ARS ($)</option>
+        <option value="CLP">CLP ($)</option>
+        <option value="COP">COP ($)</option>
+      </select>
+      <button class="theme-toggle" id="theme-toggle">🌙 Modo Oscuro</button>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <section>
+      <h2>Nuevo gasto</h2>
+      <form id="expense-form">
+        <input type="text" id="description" placeholder="Descripción" required />
+        <input type="number" id="amount" placeholder="Monto" required />
+        <select id="category" required>
+          <option value="">Categoría</option>
+          <option value="comida">Comida</option>
+          <option value="transporte">Transporte</option>
+          <option value="ocio">Ocio</option>
+          <option value="otros">Otros</option>
+        </select>
+        <input type="date" id="date" required />
+        <button type="submit">Agregar</button>
+      </form>
+    </section>
+
+    <section class="filter-section">
+      <h2>Filtrar gastos</h2>
+      <select id="filter-month">
+        <option value="">Todos los meses</option>
+        <option value="01">Enero</option>
+        <option value="02">Febrero</option>
+        <option value="03">Marzo</option>
+        <option value="04">Abril</option>
+        <option value="05">Mayo</option>
+        <option value="06">Junio</option>
+        <option value="07">Julio</option>
+        <option value="08">Agosto</option>
+        <option value="09">Septiembre</option>
+        <option value="10">Octubre</option>
+        <option value="11">Noviembre</option>
+        <option value="12">Diciembre</option>
+      </select>
+
+      <select id="filter-category">
+        <option value="">Todas las categorías</option>
+        <option value="comida">Comida</option>
+        <option value="transporte">Transporte</option>
+        <option value="ocio">Ocio</option>
+        <option value="otros">Otros</option>
+      </select>
+    </section>
+
+    <section>
+      <h2>Gastos</h2>
+      <ul id="expense-list"></ul>
+    </section>
+
+    <section>
+      <h2>Total</h2>
+      <p id="total-amount">$0</p>
+    </section>
+
+    <section>
+      <h2>Resumen por categoría</h2>
+      <ul id="summary-list"></ul>
+    </section>
+
+    <section>
+      <h2>Gráfica de gastos por categoría</h2>
+      <div style="position: relative; height: 400px; max-width: 500px; margin: 0 auto;">
+        <canvas id="expense-chart"></canvas>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="gestor.js"></script>
+</body>
+</html>
+
